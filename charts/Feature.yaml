@@ -51,9 +51,20 @@ values:
     computed:
       template: '"{{ .Env.apiserver_oidc_well_known_url }}"'
   tokendings.registrationApi.authOnPremWellKnownUrl:
-    description: Optional well-known URL for on-premises k8s apiserver used for client registration auth.
-    config:
-      type: string
+    description: Optional on-premises Kubernetes OIDC discovery URL for client registration auth.
+    computed:
+      template: |
+        {{- $url := "" -}}
+        {{- if and (eq .Tenant.Name "nav") (or (eq .Env.name "dev") (eq .Env.name "prod")) -}}
+          {{- $onPremEnv := printf "%s-fss" .Env.name -}}
+          {{- range $env := .Envs -}}
+            {{- if and (eq $env.kind "onprem") (eq $env.name $onPremEnv) $env.apiserver_oidc_well_known_url -}}
+              {{- $url = $env.apiserver_oidc_well_known_url -}}
+              {{- break -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $url | quote -}}
   tokendings.registrationApi.useServiceAccountAuth:
     description: Use service account auth via AUTH_PROVIDER_CONFIGS instead of self-signed client auth. When disabled, falls back to self-signed mode.
     config:
