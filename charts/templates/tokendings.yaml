@@ -85,7 +85,11 @@ spec:
     - "{{- include "tokenx.tokendings.URL" . }}"
   envFrom:
     - configmap: {{ include "tokenx.fullname" . }}
+  {{- $configMap := include (print $.Template.BasePath "/configmap.yaml") . | fromYaml }}
   env:
+    # Let Naiserator roll out ConfigMap data changes as part of the Application spec.
+    - name: TOKENDINGS_CONFIG_CHECKSUM
+      value: {{ $configMap.data | default dict | toJson | sha256sum | quote }}
   {{ range $key,$value:= .Values.tokendings.env }}
     - name: "{{ $key }}"
       value: {{ $value | quote }}
