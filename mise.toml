@@ -2,7 +2,7 @@
 pin = true
 
 [tools]
-java = "temurin-21.0.13+9.0.LTS"
+java = "temurin-21.0.13.1+2.0.LTS"
 helm = "3.22.1"
 step = "0.31.0"
 "aqua:sethvargo/ratchet" = "0.12.0"
