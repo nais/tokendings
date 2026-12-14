@@ -34,13 +34,13 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # ratchet:gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # ratchet:gradle/actions/setup-gradle@v6
         with:
           cache-provider: basic
           dependency-graph: generate-and-submit
       - name: Gradle build
         run: ./gradlew build installDist
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # ratchet:sigstore/cosign-installer@v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # ratchet:sigstore/cosign-installer@v4.1.4
       - name: Verify distroless base image
         run: |
           cosign verify \
@@ -48,7 +48,7 @@ jobs:
           --certificate-oidc-issuer "https://accounts.google.com" \
           gcr.io/distroless/java21-debian13:nonroot
       - name: "Build and push image"
-        uses: nais/platform-build-push-sign@0f74f19fb291a0563f7d30e23fb83de3c4c7c851 # ratchet:nais/platform-build-push-sign@main
+        uses: nais/platform-build-push-sign@ae0236075640e67d9df9222cd5acb6a10fe99a76 # ratchet:nais/platform-build-push-sign@main
         id: build-push-sign
         with:
           name: tokendings
